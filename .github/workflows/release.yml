@@ -1,0 +1,159 @@
+name: Release
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Semantic version bump to apply
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+concurrency:
+  group: release-build
+  cancel-in-progress: false
+
+jobs:
+  build-release-bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    permissions:
+      contents: write
+    env:
+      RELEASE_KEYSTORE_FILE: release.keystore
+      RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+      RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+      RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute next version
+        id: version
+        shell: bash
+        env:
+          BUMP: ${{ github.event.inputs.bump }}
+        run: |
+          python <<'PY' >> "$GITHUB_OUTPUT"
+          import os
+          from pathlib import Path
+
+          props = {}
+          for line in Path("version.properties").read_text(encoding="utf-8").splitlines():
+              if "=" in line:
+                  key, value = line.split("=", 1)
+                  props[key.strip()] = value.strip()
+
+          major, minor, patch = (int(part) for part in props["VERSION_NAME"].split("."))
+          if os.environ["BUMP"] == "major":
+              major, minor, patch = major + 1, 0, 0
+          elif os.environ["BUMP"] == "minor":
+              minor, patch = minor + 1, 0
+          else:
+              patch += 1
+
+          version_name = f"{major}.{minor}.{patch}"
+          print(f"version_name={version_name}")
+          print(f"version_code={int(props['VERSION_CODE']) + 1}")
+          print(f"version_tag=v{version_name}")
+          PY
+
+      - name: Ensure release tag does not exist
+        run: |
+          if git rev-parse "${{ steps.version.outputs.version_tag }}" >/dev/null 2>&1; then
+            echo "Tag ${{ steps.version.outputs.version_tag }} already exists"
+            exit 1
+          fi
+
+      - name: Write version.properties
+        run: |
+          printf 'VERSION_CODE=%s\nVERSION_NAME=%s\n' \
+            "${{ steps.version.outputs.version_code }}" \
+            "${{ steps.version.outputs.version_name }}" > version.properties
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and build web app
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make Gradle wrapper executable
+        working-directory: android
+        run: chmod +x gradlew
+
+      - name: Decode release keystore
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RELEASE_KEYSTORE_FILE"
+
+      - name: Verify release signing configuration
+        working-directory: android
+        run: |
+          test -s "$RELEASE_KEYSTORE_FILE"
+          test -n "$RELEASE_STORE_PASSWORD"
+          test -n "$RELEASE_KEY_ALIAS"
+          test -n "$RELEASE_KEY_PASSWORD"
+
+      - name: Build signed release bundle and APK
+        working-directory: android
+        run: ./gradlew bundleRelease assembleRelease
+
+      - name: Upload Play Store bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-bundle-${{ steps.version.outputs.version_name }}-${{ steps.version.outputs.version_code }}
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk-${{ steps.version.outputs.version_name }}-${{ steps.version.outputs.version_code }}
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Commit version bump and push tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.properties
+          git commit -m "Bump app version to ${{ steps.version.outputs.version_name }}"
+          git tag -a "${{ steps.version.outputs.version_tag }}" -m "Release ${{ steps.version.outputs.version_tag }}"
+          git push origin HEAD:${{ github.ref_name }} "refs/tags/${{ steps.version.outputs.version_tag }}"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.version.outputs.version_tag }}" \
+            android/app/build/outputs/bundle/release/*.aab \
+            android/app/build/outputs/apk/release/*.apk \
+            --title "${{ steps.version.outputs.version_tag }}" \
+            --notes "Signed Android AAB and APK for version ${{ steps.version.outputs.version_name }} (versionCode ${{ steps.version.outputs.version_code }})."

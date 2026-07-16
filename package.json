@@ -16,7 +16,7 @@
     "android:sync": "cap sync android",
     "android:debug": "npm run build && cap sync android && cd android && gradlew assembleDebug",
     "android:install": "npm run android:debug && adb install -r android/app/build/outputs/apk/debug/app-debug.apk",
-    "android:release": "npm run build && cap sync android && cd android && gradlew assembleRelease"
+    "android:release": "npm run build && cap sync android && cd android && gradlew bundleRelease assembleRelease"
   },
   "dependencies": {
     "@capacitor/android": "8.4.1",

@@ -1,14 +1,51 @@
 apply plugin: 'com.android.application'
 
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+
+def versionProperties = new Properties()
+def versionPropertiesFile = rootProject.file('../version.properties')
+if (versionPropertiesFile.exists()) {
+    versionPropertiesFile.withInputStream { versionProperties.load(it) }
+}
+
+def propertyOrEnv = { propertyName, envName ->
+    def propertyValue = localProperties.getProperty(propertyName)?.trim()
+    return propertyValue ? propertyValue : System.getenv(envName)?.trim()
+}
+
+def releaseKeystoreFile = propertyOrEnv('releaseKeystoreFile', 'RELEASE_KEYSTORE_FILE')
+def releaseStorePassword = propertyOrEnv('releaseStorePassword', 'RELEASE_STORE_PASSWORD')
+def releaseKeyAlias = propertyOrEnv('releaseKeyAlias', 'RELEASE_KEY_ALIAS')
+def releaseKeyPassword = propertyOrEnv('releaseKeyPassword', 'RELEASE_KEY_PASSWORD')
+def hasReleaseSigning = [releaseKeystoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword].every { it }
+def fileVersionCode = versionProperties.getProperty('VERSION_CODE', '1').toInteger()
+def fileVersionName = versionProperties.getProperty('VERSION_NAME', '1.0.0')
+def ciVersionCode = project.findProperty('ciVersionCode')?.toString()?.toInteger() ?: fileVersionCode
+def ciVersionName = project.findProperty('ciVersionName')?.toString() ?: fileVersionName
+
 android {
     namespace "com.grimpesession.app"
     compileSdk rootProject.ext.compileSdkVersion
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile rootProject.file(releaseKeystoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
     defaultConfig {
         applicationId "com.grimpesession.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.0"
+        versionCode ciVersionCode
+        versionName ciVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -19,6 +56,9 @@ android {
     buildTypes {
         release {
             debuggable false
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
