@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grimpe Session</string>
+    <string name="title_activity_main">Grimpe Session</string>
+    <string name="package_name">com.grimpesession.app</string>
+    <string name="custom_url_scheme">com.grimpesession.app</string>
+</resources>

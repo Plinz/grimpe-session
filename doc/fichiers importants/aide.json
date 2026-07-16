@@ -1,0 +1,49 @@
+[
+{
+  "Force de Tirage": "Ces exercices concernent principalement les exercices qui permettent le mouvement de traction : grand dorsal, biceps, trapèzes…",
+  "Force de Poussée": "Ces exercices concernent principalement les exercices qui permettent le mouvement de poussée : triceps, pectoraux, épaules…",
+  "Force des doigts": "Ces exercices visent à développer la force maximale et la capacité de préhension des doigts sur différentes prises.",
+  "Continuité et aérobie": "Ces exercices développent l'endurance de longue durée et la capacité à maintenir un effort modéré sans accumulation importante de fatigue.",
+  "Résistance": "Ces exercices développent la capacité à enchaîner un nombre important de mouvements intenses, généralement entre 15 et 30 mouvements, sans perdre en efficacité.",
+  "Résistance courte": "Ces exercices développent la capacité à réaliser des séquences courtes et très intenses, généralement de 8 à 15 mouvements, proches de la limite physique.",
+  "Coudes / poignets / doigts": "Ces exercices renforcent les muscles antagonistes des bras afin de prévenir les blessures liées à la pratique de l'escalade.",
+  "Chaîne postérieure": "Ces exercices renforcent les muscles de la chaîne postérieure : lombaires, fessiers et ischio-jambiers, pour améliorer la stabilité et l'équilibre musculaire.",
+  "Coiffe des rotateurs": "Ces exercices renforcent les muscles stabilisateurs de l'épaule afin de prévenir les blessures et d'améliorer la mobilité articulaire.",
+  "Posture scapulaire": "Ces exercices développent le contrôle et la stabilité des omoplates pour favoriser une posture saine et des mouvements efficaces.",
+  "Anti-extension": "Ces exercices de gainage développent la capacité à résister à l'extension du tronc et à maintenir un alignement stable du corps.",
+  "Anti-rotation": "Ces exercices de gainage développent la capacité à résister aux rotations du tronc et à conserver une bonne stabilité corporelle.",
+  "Extension": "Ces exercices de gainage développent la capacité à produire et contrôler l'extension du corps, utile notamment dans les mouvements d'allonge et de compression.",
+  "Spécifique": "Ces exercices de gainage reproduisent des positions et des contraintes propres à l'escalade afin d'améliorer le transfert vers la pratique.",
+  "Force contact": "Ces exercices développent la capacité à générer rapidement de la force lors de la prise de contact avec les prises ou les mouvements dynamiques.",
+  "Techniques simple": "Ces exercices travaillent les techniques de pieds fondamentales : pose précise, carre interne et externe et pointe.",
+  "Techniques avancées": "Ces exercices travaillent les techniques de pieds avancées : crochet de talon, pointe et autres mouvements complexes.",
+  "Oppositions": "Ces exercices développent la capacité à utiliser les forces d'opposition entre les membres et le mur tel que les mouvement de paumes ou de dülfer.",
+  "Gestuelle de base": "Ces exercices travaillent les mouvements fondamentaux de l'escalade : Développé, croisé, grimpe de coté.",
+  "Gestuelle avancée": "Ces exercices développent des mouvements complexes et spécifiques comme la lolotte, derviche, cancan ...",
+  "Transfert de poids": "Ces exercices apprennent à déplacer efficacement le poids du corps d'un appui sur l'autre.",
+  "Positionnement du centre de gravité": "Ces exercices développent la capacité à placer son corps de manière optimale selon les contraintes du mouvement.",
+  "Anticipation et réorganisation": "Ces exercices travaillent la capacité à anticiper les mouvements suivants et à réorganiser rapidement sa position en fonction des contraintes.",
+  "Bases de la lecture": "Ces exercices développent les compétences fondamentales de lecture de voie comme la lecture des mains et des pieds.",
+  "Lecture avancée": "Ces exercices perfectionnent la capacité à lire un passage : selon la difficulté, le rythme à adopter, le clippage ...",
+  "Visualisation": "Ces exercices développent la capacité à se représenter mentalement les mouvements et les séquences avant leur réalisation.",
+  "Mouvements modernes": "Ces exercices travaillent les mouvements caractéristiques de l'escalade moderne, comme les ´pif paf´ ou les ´skates´.",
+  "Peur de l'engagement": "Ces exercices visent à mieux gérer l'appréhension liée aux mouvements où le grimpeur doit s'engager sans retour en arrière possible.",
+  "Gestions des distractions": "Ces exercices développent la capacité à maintenir son attention malgré les éléments perturbateurs internes ou externes.",
+  "Focus et recentrage": "Ces exercices travaillent la concentration et la capacité à retrouver rapidement un état de focalisation optimal pendant l'effort."
+},
+{
+    "Hors Mur": "Exercices réalisés au sol ou avec du matériel, sans grimper sur un mur.",
+    "Bloc": "Mur bas permettant de travailler des passages courts et intenses, avec réception sur tapis.",
+    "Voie": "Mur plus haut permettant de travailler la continuité, la lecture et l'endurance.",
+    "Pan": "Mur type spraywall ou board, rempli de prises pour créer ses propres blocs.",
+    "Pan Güllich": "Dévers muni de lattes ou de boules pour réaliser des exercices sans les pieds.",
+    "Sans équipement": "Exercices réalisables au poids du corps, sans matériel spécifique.",
+    "Élastique": "Bande de résistance utilisée pour renforcer, assister ou mobiliser une articulation.",
+    "Swiss Ball" : "Ballon de gym d'environ un mètre de diamètre pour les exercices de gainage ou d'équilibre."
+},
+{
+  "Débutant" : "Cas classique : tu grimpes depuis moins d'un an et tu découvres encore les bases de la technique, de l'équilibre et de la gestuelle.",
+  "Intermédiaire" :"Cas classique : tu grimpes régulièrement depuis 1 à 5 ans, tu maîtrises les fondamentaux et tu cherches à progresser en technique, force et endurance.",
+  "Avancé" : "Cas classique : tu grimpes depuis plus de 5 ans et tu as des bases d'entraînement ; tu cherches à structurer et diversifier tes séances."
+}
+]

@@ -1,0 +1,13 @@
+[{  "id" :"default",
+    "cardio":"Commence par 8 minutes de cardio progressif : marche rapide, footing léger, corde à sauter ou montées de genoux. L'objectif est d'augmenter progressivement la température corporelle sans générer de fatigue.",
+    "mobility": "Consacre ensuite 8 minutes à la mobilité articulaire : rotations des chevilles, genoux, hanches, bassin, épaules, coudes, poignets et nuque. Termine par quelques mouvements dynamiques d'ouverture de hanches et d'épaules.",
+    "specific":"Réalise ensuite une activation spécifique escalade : contractions légères des doigts, suspensions très faciles si possible, traversées, activation des omoplates, gainage dynamique, exercices de tirage avec élastique."
+},
+
+{"ground":"Effectue une activation musculaire d'une douzaine de minute: gainage, squats, fentes, pompes faciles, travail des omoplates et activation du dos avec élastique si disponible..",
+"hangboard":"Si la séance comporte une partie importante sur poutre, réalise d'abord des suspensions pied à terre puis des suspensions courtes de 5 à 10 secondes, préhensions de plus en plus exigeante, sans jamais approcher l'échec. L'objectif est de préparer les doigts et les tendons. Si tu vas te lestez durant ta séance, fais le trés progressivement ",
+"route":"Si ta séance est principalement en voie, réalise une montée progressive dans les intensités : voies faciles, mouvements amples, travail du placement des pieds et de la fluidité. Augmente progressivement la difficulté.",
+"boulder":"Si ta séance est principalement en bloc, réalise des blocs faciles et variés. Augmente progressivement l'intensité.",
+"weightlifting":"Si ta séance comporte des exerices de charges additionnels, réalise des montées en charge progressives sur les exercices prévus. Commence avec des charges légères puis augmente progressivement jusqu'aux charges de travail."
+}
+]
